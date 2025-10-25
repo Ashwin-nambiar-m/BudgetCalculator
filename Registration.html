@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        clifford: '#da373d',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <div style="background-color:white;padding-left:480px; padding-right:480px;padding-top:50px;padding-bottom:50px;">
+        <div>
+            <div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8" style=" background-color: antiquewhite;border-radius: 25px;">
+                <div class="sm:mx-auto sm:w-full sm:max-w-sm">
+                    
+                    <h2 class=" text-center text-2xl font-bold leading-9 tracking-tight text-gray-900">Budget</h2>
+                </div>
+
+                <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+                    <form class="space-y-6" onsubmit="register(event)">
+                        <div>
+                            <div class="mt-2">
+                                <input id="usrnm" name="Username" type="text" placeholder="Username" style="padding-right: 60px;padding-left: 4px;padding-top: 2px;padding-bottom: 2px; border-radius: 10px;">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="mt-2">
+                                <input id="acno" name="account number" type="text" placeholder="Account Number" style="padding-right: 60px;padding-left: 4px;padding-top: 2px;padding-bottom: 2px; border-radius: 10px;">
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="mt-2">
+                                <input id="password" name="password" type="password" placeholder="Password" style="padding-right: 60px; border-radius: 10px;padding-left: 4px;padding-top: 2px;padding-bottom: 2px;">
+                                <button type="submit" style="background-color: rgb(7, 99, 203);padding-right: 95px; border-radius: 7px; padding-left: 95px;padding-top: 2px;padding-bottom: 2px;margin-top: 4px; color: white; margin-top: 20px;">Register</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <p>
+                        <a href="login.html" style="padding-left: 100px;" class="font-semibold leading-6 text-indigo-600 hover:text-indigo-500">Sign in</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function register(event) {
+            event.preventDefault();
+            const username = document.getElementById("usrnm").value;
+            const accountNumber = document.getElementById("acno").value;
+            const password = document.getElementById("password").value;
+
+            if (username && accountNumber && password) {
+                const user = {
+                    username: username,
+                    accountNumber: accountNumber,
+                    password: password
+                };
+                localStorage.setItem("user", JSON.stringify(user));
+                alert("Registration successful!");
+                window.location.href = "login.html";
+            } else {
+                alert("Please fill in all fields");
+            }
+        }
+    </script>
+
+</body>
+
+</html>

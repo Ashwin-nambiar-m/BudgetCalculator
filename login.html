@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        clifford: '#da373d',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+ 
+    <div style="background-color: white; padding-left: 480px; padding-right: 480px;padding-top: 50px;padding-bottom: 50px;">
+        <div>
+            <div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8" style=" background-color:antiquewhite;border-radius: 25px;">
+                <div class="sm:mx-auto sm:w-full sm:max-w-sm">
+                    
+                    <h2 class=" text-center text-2xl font-bold leading-9 tracking-tight text-gray-900">Budget</h2>
+                </div>
+
+                <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+                    <form class="space-y-6" onsubmit="login(event)">
+                        <div>
+                            <div class="mt-2">
+                                <input id="acno" name="account number" type="text" placeholder="Account Number" style="padding-right: 65px; border-radius: 10px;padding-top: 2px;padding-bottom: 2px;padding-left: 4px;">
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="mt-2">
+                                <input id="password" name="password" type="password" placeholder="Password" style="padding-right: 65px; border-radius: 10px;padding-left: 4px;padding-top: 2px;padding-bottom: 2px;">
+                                <a href="./registration.html" class="font-semibold text-indigo-600 hover:text-indigo-500">Forgot password?</a> <br>
+                                <button type="submit" style="background-color: rgb(7, 99, 203);padding-right: 100px; border-radius: 7px; padding-left: 100px; padding-top: 2px; padding-bottom: 2px;margin-top: 4px; color: white;">sign in</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <p class="mt-10 text-center text-sm text-gray-500">
+                        Not Registered?
+                        <a href="./registration.html" class="font-semibold leading-6 text-indigo-600 hover:text-indigo-500">Register</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function login(event) {
+            event.preventDefault();
+            const accountNumber = document.getElementById("acno").value;
+            const password = document.getElementById("password").value;
+            const storedUser = JSON.parse(localStorage.getItem("user"));
+
+            if (storedUser && storedUser.accountNumber === accountNumber && storedUser.password === password) {
+                alert("Login successful!");
+                window.location.href = "welcome.html";
+            } else {
+                alert("Invalid account number or password");
+            }
+        }
+    </script>
+</body>
+
+</html>
